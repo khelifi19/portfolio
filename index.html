@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Yassine Khelifi — Data Scientist orienté MLOps & AIOps. Bâtisseur de pipelines IA en environnement régulé. Disponible CDI juin 2026." />
+<meta name="keywords" content="Yassine Khelifi, Data Scientist, MLOps, AIOps, DevOps, Machine Learning, Crédit Agricole, ESPRIT, Université Gustave Eiffel, Paris, Île-de-France" />
+<meta name="author" content="Yassine Khelifi" />
+<meta name="theme-color" content="#0a0e1a" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Yassine Khelifi — Data Scientist · MLOps · AIOps" />
+<meta property="og:description" content="Bâtisseur de pipelines IA en environnement régulé. Stage chez CA-GIP (Crédit Agricole). Disponible CDI juin 2026." />
+<meta property="og:image" content="profile.png" />
+
+<title>Yassine Khelifi — Data Scientist · MLOps · AIOps</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-family='monospace'%3E%3F%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          serif: ['"Instrument Serif"', 'serif'],
+          sans: ['"Outfit"', 'sans-serif']
+        },
+        colors: {
+          ink: {
+            900: '#070a13',
+            800: '#0a0e1a',
+            700: '#10162a',
+            600: '#161d36',
+            500: '#1f2944',
+            400: '#2a3554'
+          },
+          mint: {
+            DEFAULT: '#34d8a4',
+            soft: '#7df0c8',
+            deep: '#0d8c66',
+            glow: '#34d8a420'
+          },
+          amber: {
+            warm: '#ffb454'
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --ink-900: #070a13;
+    --ink-800: #0a0e1a;
+    --ink-700: #10162a;
+    --ink-600: #161d36;
+    --ink-500: #1f2944;
+    --mint: #34d8a4;
+    --mint-soft: #7df0c8;
+    --mint-deep: #0d8c66;
+    --amber: #ffb454;
+    --grid: rgba(52, 216, 164, 0.06);
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink-800);
+    color: #e6ebf5;
+    font-family: 'Outfit', sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+
+  /* --- Background grid + noise --- */
+  .bg-stage {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(52,216,164,0.10), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(255,180,84,0.06), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 0% 80%, rgba(52,216,164,0.05), transparent 50%),
+      var(--ink-800);
+  }
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 100% 80% at 50% 30%, black 30%, transparent 80%);
+  }
+  .noise {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.04; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* --- Typography --- */
+  .display { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .display-italic { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* --- Glow text --- */
+  .text-mint { color: var(--mint); }
+  .text-mint-soft { color: var(--mint-soft); }
+  .glow-mint { text-shadow: 0 0 20px rgba(52,216,164,0.45); }
+
+  /* --- Animated borders --- */
+  .border-mint-subtle { border-color: rgba(52,216,164,0.18); }
+  .border-mint-strong { border-color: rgba(52,216,164,0.4); }
+
+  /* --- Card style --- */
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover {
+    border-color: rgba(52,216,164,0.4);
+    box-shadow: 0 30px 60px -30px rgba(52,216,164,0.25), 0 0 0 1px rgba(52,216,164,0.15) inset;
+    transform: translateY(-4px);
+  }
+
+  /* --- Tag chips --- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(52,216,164,0.08);
+    border: 1px solid rgba(52,216,164,0.2);
+    color: #b9f3dc;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
+  }
+  .chip:hover {
+    background: rgba(52,216,164,0.18);
+    border-color: rgba(52,216,164,0.5);
+    transform: translateY(-2px);
+    color: #fff;
+  }
+  .chip-warm {
+    background: rgba(255,180,84,0.08);
+    border-color: rgba(255,180,84,0.25);
+    color: #ffd9a8;
+  }
+  .chip-warm:hover { background: rgba(255,180,84,0.18); color: #fff; }
+
+  /* --- Animated cursor --- */
+  .cursor-blink::after {
+    content: '▍';
+    color: var(--mint);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* --- Glitch/data dots --- */
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 12px var(--mint), 0 0 4px var(--mint);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.15); }
+  }
+
+  /* --- Reveal on scroll --- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* --- Hero name effect --- */
+  .name-stack { line-height: 0.9; }
+  .name-line { display: block; transform-origin: left center; }
+
+  /* --- Gradient line --- */
+  .grad-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(52,216,164,0.6), transparent);
+  }
+
+  /* --- Custom scrollbar --- */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--ink-900); }
+  ::-webkit-scrollbar-thumb { background: rgba(52,216,164,0.25); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(52,216,164,0.5); }
+
+  /* --- Selection --- */
+  ::selection { background: rgba(52,216,164,0.35); color: #fff; }
+
+  /* --- Floating shape --- */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  .float-slow { animation: float 6s ease-in-out infinite; }
+
+  /* --- Marquee --- */
+  .marquee {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 40s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* --- Project card overlay effect --- */
+  .project-card { position: relative; overflow: hidden; }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(52,216,164,0.08), transparent);
+    transition: left 0.8s ease;
+  }
+  .project-card:hover::before { left: 100%; }
+
+  /* --- Number counter --- */
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1;
+    background: linear-gradient(180deg, #fff 30%, var(--mint) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* --- Magnetic button --- */
+  .btn-primary {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.5rem;
+    background: var(--mint);
+    color: #062b20;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(.2,.7,.2,1);
+    box-shadow: 0 8px 24px -8px rgba(52,216,164,0.5);
+  }
+  .btn-primary:hover {
+    background: var(--mint-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -10px rgba(52,216,164,0.6);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.5rem;
+    background: transparent;
+    color: #e6ebf5;
+    border: 1px solid rgba(255,255,255,0.18);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+    background: rgba(52,216,164,0.06);
+  }
+
+  /* --- Section number badge --- */
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--mint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* --- Terminal frame --- */
+  .terminal {
+    background: rgba(7,10,19,0.85);
+    border: 1px solid rgba(52,216,164,0.2);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(52,216,164,0.05) inset;
+  }
+  .terminal-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .term-dot { width: 11px; height: 11px; border-radius: 50%; }
+
+  /* --- Profile photo treatment --- */
+  .profile-frame {
+    position: relative;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 0deg, var(--mint), transparent 30%, var(--mint-soft) 60%, transparent 80%, var(--mint));
+    animation: rotate 8s linear infinite;
+  }
+  @keyframes rotate {
+    100% { transform: rotate(360deg); }
+  }
+  .profile-frame img {
+    border-radius: 50%;
+    background: var(--ink-700);
+    display: block;
+  }
+
+  /* --- Active nav indicator --- */
+  .nav-link {
+    position: relative;
+    color: rgba(230,235,245,0.7);
+    transition: color 0.3s ease;
+  }
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--mint);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover { color: var(--mint); }
+  .nav-link:hover::before { width: 100%; }
+  .nav-link.active { color: var(--mint); }
+  .nav-link.active::before { width: 100%; }
+
+  /* --- Skill bar --- */
+  .skill-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--mint-deep), var(--mint));
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .skill-bar.in .skill-bar-fill { transform: scaleX(var(--w, 0.8)); }
+
+  /* --- Background flow lines --- */
+  .flow-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* --- Mobile menu --- */
+  .mobile-menu {
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+
+  /* --- Hover icon scale --- */
+  .icon-hover { transition: transform 0.3s ease; }
+  .group:hover .icon-hover { transform: translate(4px, -4px); }
+
+  /* --- Marquee fade edges --- */
+  .marquee-mask {
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+
+  /* --- Connection lines (architecture viz) --- */
+  .conn-svg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* --- Typing cursor for terminal --- */
+  .typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--mint);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* responsive helpers */
+  @media (max-width: 768px) {
+    .hero-name { font-size: clamp(3.5rem, 14vw, 6rem); }
+  }
+</style>
+</head>
+<body class="font-sans antialiased">
+
+<!-- Background Layers -->
+<div class="bg-stage"></div>
+<div class="bg-grid"></div>
+<div class="noise"></div>
+
+<!-- ============= NAV ============= -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-ink-900/60 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+    <a href="#home" class="mono text-mint flex items-center gap-2 text-sm font-bold">
+      <span class="status-dot"></span>
+      <span>khelifi.dev</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 mono text-xs">
+      <a href="#about" class="nav-link">01 / about</a>
+      <a href="#experience" class="nav-link">02 / experience</a>
+      <a href="#projects" class="nav-link">03 / projects</a>
+      <a href="#stack" class="nav-link">04 / stack</a>
+      <a href="#contact" class="nav-link">05 / contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden md:inline-flex btn-ghost text-xs">
+        <span class="status-dot" style="width:6px;height:6px"></span>
+        Disponible juin 2026
+      </a>
+      <button id="menu-btn" class="md:hidden text-mint p-2" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 bg-ink-900/95 backdrop-blur-xl md:hidden flex flex-col items-center justify-center gap-6 mono text-lg">
+  <a href="#about" class="mobile-link nav-link">01 / about</a>
+  <a href="#experience" class="mobile-link nav-link">02 / experience</a>
+  <a href="#projects" class="mobile-link nav-link">03 / projects</a>
+  <a href="#stack" class="mobile-link nav-link">04 / stack</a>
+  <a href="#contact" class="mobile-link nav-link">05 / contact</a>
+</div>
+
+<!-- ============= HERO ============= -->
+<section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-10 overflow-hidden">
+
+
+  <!-- Floating profile (visible all sizes, larger on desktop) -->
+  <div class="absolute right-4 sm:right-6 md:right-16 top-24 sm:top-32 md:top-40 z-10 float-slow">
+    <div class="profile-frame w-24 sm:w-32 md:w-52 h-24 sm:h-32 md:h-52">
+      <img src="profile.png" alt="Yassine Khelifi" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute -bottom-2 -left-2 chip mono text-[10px] backdrop-blur-md">
+      <span class="status-dot" style="width:6px;height:6px"></span>
+      ONLINE
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto w-full relative z-10">
+    <!-- Top tagline -->
+    <div class="reveal flex items-center gap-3 mb-6 mono text-xs text-mint">
+      <span class="grad-line w-12"></span>
+      <span class="tracking-[0.25em] uppercase">Élève-Ingénieur · Data Science</span>
+    </div>
+
+    <!-- Big Name -->
+    <h1 class="reveal reveal-delay-1 hero-name display name-stack mb-6" style="font-size: clamp(3.5rem, 11vw, 9.5rem);">
+      <span class="name-line">Yassine</span>
+      <span class="name-line">
+        <span class="display-italic text-mint">Khelifi</span><span class="text-mint glow-mint">.</span>
+      </span>
+    </h1>
+
+    <!-- Tagline -->
+    <div class="reveal reveal-delay-2 max-w-2xl mb-10">
+      <p class="text-xl md:text-2xl text-white/85 leading-relaxed">
+        Je construis des <span class="display-italic text-mint">pipelines IA</span> qui survivent à la production —
+        en environnement régulé, sur Kubernetes,
+        avec des LLM <span class="mono text-mint-soft text-base align-middle">on-premise</span>.
+      </p>
+      <p class="text-sm md:text-base text-white/55 mt-4 max-w-xl">
+        Profil hybride <span class="text-white">Data Science + DevOps + Observabilité</span>.
+        Récemment chez <span class="text-mint-soft">CA-GIP (Crédit Agricole)</span>.
+        Disponible CDI en Île-de-France à partir de juin 2026.
+      </p>
+    </div>
+
+    <!-- CTAs -->
+    <div class="reveal reveal-delay-3 flex flex-wrap gap-4 mb-16">
+      <a href="#projects" class="btn-primary">
+        <span>Voir les projets</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn-ghost">
+        <span>~/ contact.sh</span>
+      </a>
+      <a href="https://github.com/khelifi19" target="_blank" rel="noopener" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+    </div>
+
+    <!-- Stat strip -->
+    <div class="reveal reveal-delay-4 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl">
+      <div>
+        <div class="stat-num" data-target="88300" data-suffix="+">88 300+</div>
+        <div class="mono text-xs text-white/45 mt-1 uppercase tracking-widest">Incidents traités</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="7" data-suffix=" pages">7</div>
+        <div class="mono text-xs text-white/45 mt-1 uppercase tracking-widest">Cockpit Power BI</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="0" data-suffix="">0</div>
+        <div class="mono text-xs text-white/45 mt-1 uppercase tracking-widest">Fuite de données</div>
+      </div>
+      <div>
+        <div class="stat-num" data-target="6" data-suffix=" mois">6</div>
+        <div class="mono text-xs text-white/45 mt-1 uppercase tracking-widest">Stage CA-GIP</div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute -bottom-2 left-6 md:left-10 mono text-[10px] text-white/30 tracking-[0.3em] uppercase rotate-90 origin-left translate-y-full hidden md:block">
+      ↓ scroll · v1.0
+    </div>
+  </div>
+</section>
+
+<!-- ============= MARQUEE STACK ============= -->
+<section class="border-y border-white/5 bg-ink-900/40 py-6 marquee-mask overflow-hidden">
+  <div class="marquee mono text-xl md:text-2xl text-white/40">
+    <div class="flex gap-12 items-center pr-12">
+      <span>Python</span><span class="text-mint">●</span>
+      <span>Kubernetes</span><span class="text-mint">●</span>
+      <span>MLflow</span><span class="text-mint">●</span>
+      <span>Dynatrace</span><span class="text-mint">●</span>
+      <span>Mistral 7B</span><span class="text-mint">●</span>
+      <span>Ollama</span><span class="text-mint">●</span>
+      <span>Power BI</span><span class="text-mint">●</span>
+      <span>Docker</span><span class="text-mint">●</span>
+      <span>FastAPI</span><span class="text-mint">●</span>
+      <span>GitLab CI/CD</span><span class="text-mint">●</span>
+      <span>HashiCorp Vault</span><span class="text-mint">●</span>
+      <span>Elastic / ELK</span><span class="text-mint">●</span>
+    </div>
+    <div class="flex gap-12 items-center pr-12" aria-hidden="true">
+      <span>Python</span><span class="text-mint">●</span>
+      <span>Kubernetes</span><span class="text-mint">●</span>
+      <span>MLflow</span><span class="text-mint">●</span>
+      <span>Dynatrace</span><span class="text-mint">●</span>
+      <span>Mistral 7B</span><span class="text-mint">●</span>
+      <span>Ollama</span><span class="text-mint">●</span>
+      <span>Power BI</span><span class="text-mint">●</span>
+      <span>Docker</span><span class="text-mint">●</span>
+      <span>FastAPI</span><span class="text-mint">●</span>
+      <span>GitLab CI/CD</span><span class="text-mint">●</span>
+      <span>HashiCorp Vault</span><span class="text-mint">●</span>
+      <span>Elastic / ELK</span><span class="text-mint">●</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============= ABOUT ============= -->
+<section id="about" class="py-28 px-6 md:px-10 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <!-- Left -->
+      <div class="lg:col-span-5 lg:sticky lg:top-32">
+        <div class="reveal section-num mb-4">[ 01 / about ]</div>
+
+        <!-- Photo card with metadata -->
+        <div class="reveal reveal-delay-1 mb-8 flex items-center gap-5">
+          <div class="relative flex-shrink-0">
+            <div class="w-24 h-24 rounded-2xl overflow-hidden border border-mint/30 shadow-[0_20px_40px_-20px_rgba(52,216,164,0.4)]">
+              <img src="profile.png" alt="Yassine Khelifi" class="w-full h-full object-cover" />
+            </div>
+            <div class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-mint border-4 border-ink-800 shadow-[0_0_12px_rgba(52,216,164,0.6)]"></div>
+          </div>
+          <div class="mono text-xs space-y-1 text-white/60 leading-relaxed">
+            <div><span class="text-mint">▸</span> 22 ans · Tunis → Paris</div>
+            <div><span class="text-mint">▸</span> ESPRIT × Gustave Eiffel</div>
+            <div><span class="text-mint">▸</span> 6 mois @ Crédit Agricole</div>
+            <div><span class="text-mint">▸</span> CDI · juin 2026</div>
+          </div>
+        </div>
+
+        <h2 class="reveal reveal-delay-2 display text-5xl md:text-6xl mb-8 leading-[0.95]">
+          Bâtisseur de pipelines IA
+          <span class="display-italic text-mint">en environnement régulé.</span>
+        </h2>
+        <div class="reveal reveal-delay-2 grad-line my-8"></div>
+        <div class="reveal reveal-delay-3 space-y-4 text-white/70 leading-relaxed">
+          <p>
+            Je suis élève-ingénieur en Data Science en double diplôme entre <span class="text-mint-soft">ESPRIT (Tunis)</span>
+            et l'<span class="text-mint-soft">Université Gustave Eiffel (Master 2 SIA)</span>.
+            Mon stage de fin d'études chez CA-GIP m'a appris une chose : un modèle de ML qui ne tient pas en production ne sert à rien.
+          </p>
+          <p>
+            Mon terrain de jeu, c'est l'intersection entre la <span class="text-white">data science</span>,
+            le <span class="text-white">DevOps</span> et l'<span class="text-white">observabilité</span> —
+            là où l'IA rencontre les contraintes réelles du SI bancaire : conformité, on-premise, traçabilité, zéro fuite.
+          </p>
+          <p>
+            En route vers la certification <span class="text-amber-warm font-semibold">CKA</span> et un CDI en Île-de-France pour juin 2026.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right -- terminal -->
+      <div class="lg:col-span-7">
+        <div class="reveal terminal">
+          <div class="terminal-header">
+            <span class="term-dot bg-red-400/70"></span>
+            <span class="term-dot bg-yellow-400/70"></span>
+            <span class="term-dot bg-mint"></span>
+            <span class="mono text-xs text-white/40 ml-3">~/yassine — whoami.sh</span>
+          </div>
+          <div class="p-6 md:p-8 mono text-sm space-y-3 leading-relaxed">
+            <div><span class="text-mint">➜</span> <span class="text-white/40">~</span> cat profile.yaml</div>
+            <div class="pl-4 space-y-1.5 text-white/80">
+              <div><span class="text-amber-warm">name</span>: <span class="text-mint-soft">"Yassine Khelifi"</span></div>
+              <div><span class="text-amber-warm">role</span>: <span class="text-mint-soft">"Data Scientist · MLOps · AIOps"</span></div>
+              <div><span class="text-amber-warm">location</span>: <span class="text-mint-soft">"Île-de-France, FR"</span></div>
+              <div><span class="text-amber-warm">status</span>: <span class="text-mint glow-mint">"open_to_CDI"</span> <span class="text-white/40"># juin 2026</span></div>
+              <div><span class="text-amber-warm">education</span>:</div>
+              <div class="pl-4 text-white/70">
+                <div>- ESPRIT — Diplôme d'Ingénieur (Data Science)</div>
+                <div>- Univ. Gustave Eiffel — M2 SIA</div>
+              </div>
+              <div><span class="text-amber-warm">specializations</span>:</div>
+              <div class="pl-4 text-white/70">
+                <div>- ML pipelines (training → serving → monitoring)</div>
+                <div>- LLM <span class="text-mint">on-premise</span> (Mistral, Ollama, RAG)</div>
+                <div>- Observabilité (Dynatrace, Elastic, Grafana)</div>
+                <div>- Cloud-native (K8s, Docker, GitOps)</div>
+              </div>
+              <div><span class="text-amber-warm">languages</span>: <span class="text-mint-soft">[FR, EN, AR, DE]</span></div>
+              <div><span class="text-amber-warm">certifications_in_progress</span>: <span class="text-amber-warm">"CKA"</span></div>
+            </div>
+            <div class="pt-2"><span class="text-mint">➜</span> <span class="text-white/40">~</span> <span class="cursor-blink">echo "let's build"</span></div>
+          </div>
+        </div>
+
+        <!-- Three pillars -->
+        <div class="grid sm:grid-cols-3 gap-4 mt-6">
+          <div class="reveal reveal-delay-1 card p-5 rounded-lg">
+            <div class="mono text-mint text-xs mb-2">// data</div>
+            <div class="display text-3xl mb-1">Build</div>
+            <div class="text-white/60 text-xs leading-relaxed">Pipelines ETL, modèles ML, RAG, agents Deep RL.</div>
+          </div>
+          <div class="reveal reveal-delay-2 card p-5 rounded-lg">
+            <div class="mono text-mint text-xs mb-2">// ops</div>
+            <div class="display text-3xl mb-1">Ship</div>
+            <div class="text-white/60 text-xs leading-relaxed">CI/CD, K8s, Vault, Artifactory, GitOps.</div>
+          </div>
+          <div class="reveal reveal-delay-3 card p-5 rounded-lg">
+            <div class="mono text-mint text-xs mb-2">// monitor</div>
+            <div class="display text-3xl mb-1">Watch</div>
+            <div class="text-white/60 text-xs leading-relaxed">Dynatrace, Elastic, dashboards Power BI.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= EXPERIENCE ============= -->
+<section id="experience" class="py-28 px-6 md:px-10 relative bg-ink-900/30 border-y border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal section-num mb-4">[ 02 / experience ]</div>
+    <h2 class="reveal reveal-delay-1 display text-5xl md:text-6xl mb-16 leading-[0.95]">
+      Le terrain<span class="text-mint">.</span>
+      <span class="display-italic text-white/50 block md:inline">Là où ça compte vraiment.</span>
+    </h2>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-mint/40 to-transparent"></div>
+
+      <!-- Job 1: CA-GIP -->
+      <div class="reveal relative mb-20 md:grid md:grid-cols-2 md:gap-12">
+        <div class="absolute left-3 md:left-1/2 top-2 -ml-2 w-4 h-4 rounded-full bg-mint shadow-[0_0_20px_rgba(52,216,164,0.6)] z-10"></div>
+        <div class="md:text-right pl-12 md:pl-0 md:pr-12">
+          <div class="mono text-xs text-mint mb-2">NOV 2025 → MAI 2026 · PARIS</div>
+          <h3 class="display text-3xl md:text-4xl mb-1">CA-GIP</h3>
+          <div class="text-white/60 text-sm mb-4">Crédit Agricole Group Infrastructure Platform</div>
+          <div class="chip chip-warm mono text-[11px]">Stage de fin d'études · Data Scientist / AIOps Engineer</div>
+        </div>
+        <div class="pl-12 md:pl-0 mt-6 md:mt-0">
+          <div class="card p-6 rounded-lg">
+            <ul class="space-y-3 text-white/75 text-sm leading-relaxed">
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Pipeline <span class="text-white">ETL Python</span> sur Dynatrace API v2 — extraction de <span class="text-mint font-semibold">88 300+ incidents</span> sur 90 jours, sans perte de données.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Intégration d'un <span class="text-white">LLM local Mistral 7B via Ollama</span> pour analyse RCA et scoring de risque — <span class="text-mint font-semibold">zéro fuite</span> hors périmètre bancaire.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Moteur de <span class="text-white">classification sémantique 2 couches</span> (Python + DAX Power BI) — IDs Kubernetes → catégories métier.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Cockpit <span class="text-white">Power BI 7 pages</span> — détection d'un pic d'incidents systématique invisible en temps réel.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Industrialisation : Artifactory <span class="display-italic">Single Source of Truth</span>, Jenkins/Control-M, K8s, squads Tools & DevOps.</span>
+              </li>
+            </ul>
+            <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-1.5">
+              <span class="chip">Python</span>
+              <span class="chip">Mistral 7B</span>
+              <span class="chip">Dynatrace API</span>
+              <span class="chip">Kubernetes</span>
+              <span class="chip">Vault</span>
+              <span class="chip">JFrog</span>
+              <span class="chip">Power BI / DAX</span>
+              <span class="chip">GitLab CI/CD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job 2: Perla -->
+      <div class="reveal relative mb-20 md:grid md:grid-cols-2 md:gap-12">
+        <div class="absolute left-3 md:left-1/2 top-2 -ml-2 w-4 h-4 rounded-full bg-white/30 z-10"></div>
+        <div class="md:order-2 pl-12 md:pl-12">
+          <div class="mono text-xs text-mint mb-2">2025 · TUNIS</div>
+          <h3 class="display text-3xl md:text-4xl mb-1">Perla Rent a Car</h3>
+          <div class="text-white/60 text-sm mb-4">Data Analyst & Assistant Administratif</div>
+        </div>
+        <div class="md:order-1 md:text-right pl-12 md:pl-0 md:pr-12 mt-6 md:mt-0">
+          <div class="card p-6 rounded-lg">
+            <ul class="space-y-3 text-white/75 text-sm leading-relaxed text-left">
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Tableaux de bord <span class="text-white">Power BI</span> pour pilotage temps réel de la flotte.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Modèles prédictifs de <span class="text-white">rentabilité</span> et règles de qualité de données.</span>
+              </li>
+            </ul>
+            <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-1.5">
+              <span class="chip">Power BI</span>
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">Excel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job 3: CGI -->
+      <div class="reveal relative md:grid md:grid-cols-2 md:gap-12">
+        <div class="absolute left-3 md:left-1/2 top-2 -ml-2 w-4 h-4 rounded-full bg-white/30 z-10"></div>
+        <div class="md:text-right pl-12 md:pl-0 md:pr-12">
+          <div class="mono text-xs text-mint mb-2">JUIN 2024 · PARIS</div>
+          <h3 class="display text-3xl md:text-4xl mb-1">CGI France</h3>
+          <div class="text-white/60 text-sm mb-4">Stage Développement & Conseil IT</div>
+        </div>
+        <div class="pl-12 md:pl-0 mt-6 md:mt-0">
+          <div class="card p-6 rounded-lg">
+            <ul class="space-y-3 text-white/75 text-sm leading-relaxed">
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Méthodologies <span class="text-white">DevOps (CI/CD, automatisation)</span> sur projets critiques.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-mint mt-0.5 flex-shrink-0">▸</span>
+                <span>Formation aux normes de <span class="text-white">sécurité et conformité bancaire</span>.</span>
+              </li>
+            </ul>
+            <div class="mt-5 pt-5 border-t border-white/5 flex flex-wrap gap-1.5">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">Jira</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROJECTS ============= -->
+<section id="projects" class="py-28 px-6 md:px-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal section-num mb-4">[ 03 / selected work ]</div>
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-16">
+      <h2 class="reveal reveal-delay-1 display text-5xl md:text-6xl leading-[0.95]">
+        Projets phares<span class="text-mint">.</span>
+      </h2>
+      <a href="https://github.com/khelifi19" target="_blank" rel="noopener" class="reveal reveal-delay-2 mono text-xs text-white/60 hover:text-mint flex items-center gap-2 transition-colors">
+        <span>Voir tout sur GitHub</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Project 1 -->
+      <div class="reveal project-card card p-7 rounded-xl group flex flex-col">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <div class="mono text-mint text-xs mb-2 tracking-widest">// MLOPS · CYCLE COMPLET</div>
+            <h3 class="display text-3xl md:text-4xl leading-tight">Prédiction de Churn</h3>
+            <div class="display-italic text-white/50 text-lg">end-to-end ML platform</div>
+          </div>
+          <a href="https://github.com/khelifi19/Mlops-Project" target="_blank" rel="noopener" class="icon-hover text-white/40 hover:text-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed mb-5 flex-grow">
+          Pipeline ML automatisé : entraînement, évaluation, déploiement, monitoring.
+          API temps réel, réentraînement programmé et dashboards de performance — un cycle MLOps complet
+          répliquant les contraintes de production réelle.
+        </p>
+        <div class="grid grid-cols-3 gap-3 mb-5 mono text-[10px]">
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Pipeline</div>
+            <div class="text-mint">automated</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">API</div>
+            <div class="text-mint">FastAPI</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Monitor</div>
+            <div class="text-mint">Kibana</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">MLflow</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">ElasticSearch</span>
+          <span class="chip">Docker</span>
+          <span class="chip">GitHub Actions</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="reveal reveal-delay-1 project-card card p-7 rounded-xl group flex flex-col">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <div class="mono text-mint text-xs mb-2 tracking-widest">// DEEP RL · CLOUD AUTO-SCALING</div>
+            <h3 class="display text-3xl md:text-4xl leading-tight">Optimisation Cloud</h3>
+            <div class="display-italic text-white/50 text-lg">PPO & A2C agents</div>
+          </div>
+          <a href="https://github.com/khelifi19" target="_blank" rel="noopener" class="icon-hover text-white/40 hover:text-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed mb-5 flex-grow">
+          Agents autonomes <span class="text-white">PPO / A2C</span> entraînés à l'autoscaling prédictif :
+          arbitrent en temps réel entre coûts d'infrastructure et qualité de service.
+          Dashboard live de l'apprentissage et des décisions.
+        </p>
+        <div class="grid grid-cols-3 gap-3 mb-5 mono text-[10px]">
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Algos</div>
+            <div class="text-mint">PPO · A2C</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Env</div>
+            <div class="text-mint">Gymnasium</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Optim</div>
+            <div class="text-mint">cost / QoS</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">Python</span>
+          <span class="chip">Stable Baselines 3</span>
+          <span class="chip">Gymnasium</span>
+          <span class="chip">Plotly</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="reveal reveal-delay-2 project-card card p-7 rounded-xl group flex flex-col">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <div class="mono text-mint text-xs mb-2 tracking-widest">// GENAI · RAG · BLOCKCHAIN</div>
+            <h3 class="display text-3xl md:text-4xl leading-tight">Cognito Terminal</h3>
+            <div class="display-italic text-white/50 text-lg">multi-agent crypto research</div>
+          </div>
+          <a href="https://github.com/khelifi19/cognito-terminal" target="_blank" rel="noopener" class="icon-hover text-white/40 hover:text-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed mb-5 flex-grow">
+          Système <span class="text-white">RAG sur LLM local (Llama 3 / Mistral)</span> pour l'analyse automatisée
+          de projets blockchain et la génération de rapports d'investissement —
+          analytique temps réel, agents autonomes, zéro API externe payante.
+        </p>
+        <div class="grid grid-cols-3 gap-3 mb-5 mono text-[10px]">
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Pattern</div>
+            <div class="text-mint">RAG</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">UI</div>
+            <div class="text-mint">Streamlit</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Storage</div>
+            <div class="text-mint">MongoDB</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">Python</span>
+          <span class="chip">Streamlit</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Mistral</span>
+          <span class="chip">Ollama</span>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="reveal reveal-delay-3 project-card card p-7 rounded-xl group flex flex-col">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <div class="mono text-mint text-xs mb-2 tracking-widest">// FULLSTACK · N-TIERS</div>
+            <h3 class="display text-3xl md:text-4xl leading-tight">GustaveBike</h3>
+            <div class="display-italic text-white/50 text-lg">distributed mobility platform</div>
+          </div>
+          <a href="https://github.com/khelifi19" target="_blank" rel="noopener" class="icon-hover text-white/40 hover:text-mint">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed mb-5 flex-grow">
+          Architecture <span class="text-white">N-Tiers Spring Boot 3</span> :
+          files prioritaires, paiements Stripe, géocodage et assistant IA local.
+          Système de mobilité distribué pensé pour la robustesse et la sécurité.
+        </p>
+        <div class="grid grid-cols-3 gap-3 mb-5 mono text-[10px]">
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Arch</div>
+            <div class="text-mint">N-Tiers</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">Payment</div>
+            <div class="text-mint">Stripe</div>
+          </div>
+          <div class="border-t border-white/10 pt-2">
+            <div class="text-white/40">AI</div>
+            <div class="text-mint">Ollama</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">Java Spring Boot 3</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Stripe</span>
+          <span class="chip">Ollama</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini repo strip -->
+    <div class="reveal mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <a href="https://github.com/khelifi19/AL9ANI" target="_blank" rel="noopener" class="card rounded-lg p-4 flex items-center justify-between group">
+        <div>
+          <div class="mono text-xs text-mint">/AL9ANI</div>
+          <div class="text-sm text-white/70">Web platform · HTML/JS</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+      <a href="https://github.com/khelifi19/AL9ANI-java" target="_blank" rel="noopener" class="card rounded-lg p-4 flex items-center justify-between group">
+        <div>
+          <div class="mono text-xs text-mint">/AL9ANI-java</div>
+          <div class="text-sm text-white/70">Java port · enterprise</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+      <a href="https://github.com/khelifi19/aesir" target="_blank" rel="noopener" class="card rounded-lg p-4 flex items-center justify-between group">
+        <div>
+          <div class="mono text-xs text-mint">/aesir</div>
+          <div class="text-sm text-white/70">Experimental project</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= STACK ============= -->
+<section id="stack" class="py-28 px-6 md:px-10 bg-ink-900/30 border-y border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal section-num mb-4">[ 04 / stack technique ]</div>
+    <h2 class="reveal reveal-delay-1 display text-5xl md:text-6xl mb-4 leading-[0.95]">
+      L'arsenal<span class="text-mint">.</span>
+    </h2>
+    <p class="reveal reveal-delay-2 text-white/55 max-w-2xl mb-16">
+      Six familles d'outils que je manie au quotidien. Choix dictés par le contexte —
+      production avant tout, hype jamais.
+    </p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 1 Data Science -->
+      <div class="reveal card p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/></svg>
+          </div>
+          <div>
+            <div class="display text-xl">Data Science & IA</div>
+            <div class="mono text-[10px] text-white/40">core / models</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">Python</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">Scikit-learn</span>
+          <span class="chip">PyTorch</span>
+          <span class="chip">NumPy</span>
+        </div>
+      </div>
+
+      <!-- 2 GenAI -->
+      <div class="reveal reveal-delay-1 card p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="display text-xl">GenAI & LLM</div>
+            <div class="mono text-[10px] text-white/40">on-premise / RAG</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">RAG</span>
+          <span class="chip">Mistral</span>
+          <span class="chip">Ollama</span>
+          <span class="chip">LangChain</span>
+          <span class="chip">DRL · PPO/A2C</span>
+        </div>
+      </div>
+
+      <!-- 3 MLOps -->
+      <div class="reveal reveal-delay-2 card p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          </div>
+          <div>
+            <div class="display text-xl">MLOps & DevOps</div>
+            <div class="mono text-[10px] text-white/40">ship / scale</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">MLflow</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">GitHub Actions</span>
+          <span class="chip">GitLab</span>
+          <span class="chip">Vault</span>
+          <span class="chip">JFrog Artifactory</span>
+        </div>
+      </div>
+
+      <!-- 4 Observability -->
+      <div class="reveal card p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 4 6-6"/></svg>
+          </div>
+          <div>
+            <div class="display text-xl">Observabilité</div>
+            <div class="mono text-[10px] text-white/40">AIOps / monitoring</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">Dynatrace</span>
+          <span class="chip">Elastic / ELK</span>
+          <span class="chip">Kibana</span>
+          <span class="chip">Grafana</span>
+        </div>
+      </div>
+
+      <!-- 5 Data BI -->
+      <div class="reveal reveal-delay-1 card p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div>
+            <div class="display text-xl">Data & BI</div>
+            <div class="mono text-[10px] text-white/40">storage / analytics</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">SQL</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Power BI · DAX</span>
+          <span class="chip">Tableau</span>
+        </div>
+      </div>
+
+      <!-- 6 Backend -->
+      <div class="reveal reveal-delay-2 card p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <div class="display text-xl">Backend & API</div>
+            <div class="mono text-[10px] text-white/40">services / serving</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="chip">FastAPI</span>
+          <span class="chip">Spring Boot 3</span>
+          <span class="chip">Streamlit</span>
+          <span class="chip">React</span>
+          <span class="chip">REST API</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="reveal mt-16 grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <div class="section-num mb-4">[ langues ]</div>
+        <h3 class="display text-3xl mb-6">Quatre langues, autant de portes ouvertes.</h3>
+        <div class="space-y-5 max-w-md">
+          <div>
+            <div class="flex justify-between mb-2 text-sm"><span>Français</span><span class="mono text-xs text-mint">Courant · Pro</span></div>
+            <div class="skill-bar" data-w="0.95"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2 text-sm"><span>Arabe</span><span class="mono text-xs text-mint">Maternelle</span></div>
+            <div class="skill-bar" data-w="1"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2 text-sm"><span>Anglais</span><span class="mono text-xs text-mint">Courant</span></div>
+            <div class="skill-bar" data-w="0.85"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-2 text-sm"><span>Allemand</span><span class="mono text-xs text-mint">Intermédiaire</span></div>
+            <div class="skill-bar" data-w="0.5"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <div class="section-num mb-4">[ formation ]</div>
+        <h3 class="display text-3xl mb-6">Le double diplôme.</h3>
+        <div class="space-y-4">
+          <div class="card p-5 rounded-lg">
+            <div class="mono text-xs text-mint mb-1">2025 — 2026</div>
+            <div class="display text-xl mb-1">M2 — Systèmes Intelligents & Applications</div>
+            <div class="text-white/60 text-sm">Univ. Gustave Eiffel — IGM · Champs-sur-Marne</div>
+          </div>
+          <div class="card p-5 rounded-lg">
+            <div class="mono text-xs text-mint mb-1">2023 — 2026</div>
+            <div class="display text-xl mb-1">Diplôme d'Ingénieur — Data Science</div>
+            <div class="text-white/60 text-sm">ESPRIT · Tunis (Classe Actuariat)</div>
+          </div>
+          <div class="card p-5 rounded-lg">
+            <div class="mono text-xs text-mint mb-1">2021 — 2023</div>
+            <div class="display text-xl mb-1">Cycle Préparatoire</div>
+            <div class="text-white/60 text-sm">ESPRIT Prépa · Tunis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CONTACT ============= -->
+<section id="contact" class="py-28 px-6 md:px-10 relative">
+  <div class="max-w-5xl mx-auto">
+    <div class="reveal section-num mb-4 text-center">[ 05 / contact ]</div>
+    <h2 class="reveal reveal-delay-1 display text-6xl md:text-8xl text-center leading-[0.9] mb-6">
+      Construisons quelque chose
+      <span class="display-italic text-mint block">qui tient en production.</span>
+    </h2>
+    <p class="reveal reveal-delay-2 text-center text-white/60 max-w-2xl mx-auto mb-12">
+      Disponible pour un CDI en Île-de-France à partir de juin 2026 — Data Scientist, MLOps Engineer, AIOps Engineer, ML Engineer, SRE orienté Data.
+      Une opportunité ? Un échange ? Voici comment me joindre.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-4 mb-10 max-w-3xl mx-auto">
+      <a href="mailto:yassine.khelifi@esprit.tn" class="reveal card p-6 rounded-xl group flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="mono text-[10px] text-white/40 uppercase tracking-widest">email</div>
+            <div class="text-white font-medium">yassine.khelifi@esprit.tn</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+
+      <a href="tel:+33743662818" class="reveal reveal-delay-1 card p-6 rounded-xl group flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d8a4" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="mono text-[10px] text-white/40 uppercase tracking-widest">téléphone</div>
+            <div class="text-white font-medium">+33 7 43 66 28 18</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+
+      <a href="https://www.linkedin.com/in/yassine-khelifi-641b75308/" target="_blank" rel="noopener" class="reveal reveal-delay-2 card p-6 rounded-xl group flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#34d8a4"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </div>
+          <div>
+            <div class="mono text-[10px] text-white/40 uppercase tracking-widest">linkedin</div>
+            <div class="text-white font-medium">/yassine-khelifi</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+
+      <a href="https://github.com/khelifi19" target="_blank" rel="noopener" class="reveal reveal-delay-3 card p-6 rounded-xl group flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-lg bg-mint/15 border border-mint/30 flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#34d8a4"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18.91-.25 1.89-.38 2.86-.38.97 0 1.95.13 2.86.38 2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+          </div>
+          <div>
+            <div class="mono text-[10px] text-white/40 uppercase tracking-widest">github</div>
+            <div class="text-white font-medium">/khelifi19</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/30 group-hover:text-mint icon-hover"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+
+    <div class="reveal text-center">
+      <a href="mailto:yassine.khelifi@esprit.tn?subject=Opportunité%20CDI%20Data%20Scientist&body=Bonjour%20Yassine,%0D%0A%0D%0A" class="btn-primary text-base">
+        <span>Envoyer un email</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="border-t border-white/5 py-10 px-6 md:px-10 mono text-xs text-white/40">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="status-dot" style="width:6px;height:6px"></span>
+      <span>khelifi.dev — built with care · 2026</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="#home" class="hover:text-mint transition-colors">↑ haut de page</a>
+      <span>FR · EN · AR</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Reveal on scroll =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const skillBars = document.querySelectorAll('.skill-bar');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach(el => io.observe(el));
+
+  // skill bars set their --w
+  const skillIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const w = entry.target.dataset.w || '0.8';
+        entry.target.style.setProperty('--w', w);
+        entry.target.classList.add('in');
+        skillIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  skillBars.forEach(b => skillIO.observe(b));
+
+  // ===== Stat counter =====
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    if (isNaN(target)) return;
+    const dur = 1800;
+    const startTime = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.floor(target * eased);
+      el.textContent = val.toLocaleString('fr-FR') + suffix;
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('fr-FR') + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  const statIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        statIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num').forEach(el => statIO.observe(el));
+
+  // ===== Active nav =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-100px 0px -50% 0px' });
+  sections.forEach(s => navIO.observe(s));
+
+  // ===== Mobile menu =====
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn?.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ===== Magnetic CTA effect (subtle) =====
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x*0.15}px, ${y*0.15 - 2}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  // ===== Console easter egg =====
+  console.log('%c👋 Hey there! ', 'color:#34d8a4;font-size:18px;font-weight:bold;');
+  console.log('%cYou checked the console. Curiosity is a good MLOps trait.', 'color:#7df0c8;font-size:13px;');
+  console.log('%cContact: yassine.khelifi@esprit.tn', 'color:#fff;font-size:13px;');
+</script>
+</body>
+</html>
